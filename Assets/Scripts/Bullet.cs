@@ -21,13 +21,20 @@ public class Bullet : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.tag == "Player")
         {
             collision.gameObject.GetComponent<PlayerController>().Damage();
+            //gameObject.SetActive(false);
         }
-        else if (collision.gameObject.CompareTag("Enemy"))
+        if (collision.gameObject.tag == "Enemy")
         {
+            Debug.Log("Test");
             collision.gameObject.GetComponent<Enemy>().Damage();
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            Debug.Log(collision.gameObject.name);
         }
     }
 }

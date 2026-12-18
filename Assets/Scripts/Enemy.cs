@@ -16,6 +16,17 @@ public class Enemy : MonoBehaviour
     
     public void Damage()
     {
+        Debug.Log("Hit");
+        Destroy(GetComponent<Renderer>());
+        EnemyManager.instance.UpdateCollider();
         Destroy(gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Bounds")
+        {
+            EnemyManager.instance.SwitchDirection();
+        }
     }
 }
