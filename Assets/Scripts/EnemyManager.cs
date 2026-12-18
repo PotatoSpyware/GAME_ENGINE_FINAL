@@ -1,5 +1,3 @@
-using Unity.Hierarchy;
-using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
