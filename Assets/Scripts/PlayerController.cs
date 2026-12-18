@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] GameObject refP;
     private int health = 3;
 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,5 +41,9 @@ public class PlayerController : MonoBehaviour
     public void Damage()
     {
         health--;
+        if (health >= 0)
+        {
+
+        }
     }
 }
